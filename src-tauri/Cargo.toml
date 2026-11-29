@@ -25,10 +25,10 @@ clap.workspace = true
 fs2.workspace = true
 hkdf = "0.13.0"
 log.workspace = true
-mailparse = "0.18.0"
+mailparse = "0.19.0"
 procnote-app = { path = "../crates/procnote-app" }
 procnote-core = { path = "../crates/procnote-core" }
-qrcode = { version = "0.14.1", default-features = false, features = ["svg"] }
+qrcode = { version = "0.15.0", default-features = false, features = ["svg"] }
 reqwest.workspace = true
 serde.workspace = true
 serde_json.workspace = true
