@@ -20,6 +20,33 @@
   ],
   packageRules: [
     {
+      // Every vite-plus release pins one exact vite-plus-core, which the `vite` alias in
+      // pnpm-workspace.yaml must equal. Since vite-plus 1.7.0 the core is versioned after Vite
+      // (1.6.0 -> 8.3.8000), so Renovate sees a core "major" next to a vite-plus minor and, with
+      // separateMajorMinor, splits them into two PRs that each fail CI (#563). Keep them in one
+      // PR whatever the update types; vite-plus's own version says how big the change is.
+      matchPackageNames: ["vite-plus", "@voidzero-dev/vite-plus-core"],
+      groupName: "vite-plus",
+      groupSlug: "vite-plus",
+      separateMajorMinor: false,
+      automerge: true,
+    },
+    {
+      // A vite-plus major is a real major: keep the group from automerging then.
+      matchPackageNames: ["vite-plus"],
+      matchUpdateTypes: ["major"],
+      automerge: false,
+    },
+    {
+      // Renovate updates Cargo.lock with one `cargo update --precise` per crate in turn, which
+      // fails for crates that must move together (tauri 2.13 needs tauri-utils 2.11 while the
+      // still-locked tauri-plugin-dialog 2.8 needs 2.10; #563). With `bump` each update raises
+      // the requirement in Cargo.toml instead, and Renovate re-resolves them all in a single
+      // `cargo update --workspace`. Security PRs still update only the lockfile.
+      matchManagers: ["cargo"],
+      rangeStrategy: "bump",
+    },
+    {
       // Bump the crate (pinned with "=" in Cargo.toml) and the CLI together.
       matchPackageNames: ["wasm-bindgen", "wasm-bindgen-cli"],
       groupName: "wasm-bindgen",
