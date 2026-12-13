@@ -49,7 +49,7 @@ jobs:
 
       - uses: pnpm/action-setup@v6.1.1
 
-      - uses: actions/setup-node@v7.1.0
+      - uses: actions/setup-node@v7.2.0
         with:
           node-version: ${{ env.NODE_VERSION }}
           cache: pnpm
@@ -64,7 +64,7 @@ jobs:
       - uses: Swatinem/rust-cache@v2.9.3
 
       # The frontend build compiles crates/procnote-wasm and generates its bindings.
-      - uses: taiki-e/install-action@v2.90.12
+      - uses: taiki-e/install-action@v2.90.16
         with:
           tool: wasm-bindgen@0.2.130
 
